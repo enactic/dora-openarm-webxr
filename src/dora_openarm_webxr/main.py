@@ -595,7 +595,7 @@ def _process_frame(response, state):
     state.received_at = time.perf_counter()
     # An absent button is a released one, so a controller that falls
     # asleep mid-run cannot leave the hands stopped. The client only
-    # sends the buttons on the profiles it knows, and on those it sends
+    # sends the buttons on the layouts it knows, and on those it sends
     # them every frame.
     samples = state.pivot_calibration.update(bool(response.get("button_y")))
     if samples is not None:

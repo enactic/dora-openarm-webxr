@@ -225,7 +225,12 @@ if (navigator.xr) {
         if (
           source.profiles.includes("pico-4u") ||
           source.profiles.includes("meta-quest-touch-plus") ||
-          source.profiles.includes("oculus-touch-v3")
+          source.profiles.includes("oculus-touch-v3") ||
+          // Other controllers with the same layout name it as their
+          // fallback. It leaves A/B and X/Y optional, so check for them.
+          // The mapping alone is not enough: hands use xr-standard too.
+          (source.profiles.includes("generic-trigger-squeeze-thumbstick") &&
+            gamepad.buttons.length >= 6)
         ) {
           const trigger = gamepad.buttons[0];
           response[`trigger${suffix}`] = trigger.value;
